@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Trueque</title>
+<meta name="description" content="Trueque convierte fotos, documentos, tablas, modelos 3D, audio y video desde el Explorador de Windows, sin subir nada a internet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flechas" viewBox="0 0 24 24"><path d="M2 6h12V1.5L22.5 8.5 14 11H2zM22 18H10v4.5L1.500 15.500 10 13h12z" fill="currentColor"/></symbol>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-imagen" viewBox="0 0 18 18"><rect x="1.500" y="1.500" width="15" height="15" rx="3"/><circle cx="6" cy="6.300" r="1.400"/><path d="M2.500 14.500 7 10.500l2 1.800 3.300-3.800 3.700 4"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 18 18"><ellipse cx="5" cy="13.500" rx="2.400" ry="2.200"/><ellipse cx="13.500" cy="12" rx="2.400" ry="2.200"/><path d="M7.400 13.500V3.600L15.900 2v10"/></symbol>
+    <symbol id="i-video" viewBox="0 0 18 18"><rect x="1.500" y="3" width="15" height="12" rx="3"/><path d="m7.400 6.600 4 2.400-4 2.400z" fill="currentColor"/></symbol>
+    <symbol id="i-cubo" viewBox="0 0 18 18"><path d="M9 1.500 15.500 5v8L9 16.500 2.500 13V5zM2.500 5 9 8.700 15.500 5M9 8.700v7.800"/></symbol>
+    <symbol id="i-tabla" viewBox="0 0 18 18"><rect x="1.500" y="2.500" width="15" height="13" rx="2.500"/><path d="M1.500 7h15M1.500 11.200h15M7 7v8.500"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 18 18"><path d="M3 4q0-2.500 2.500-2.500h5L15 6v8q0 2.500-2.500 2.500h-7Q3 16.500 3 14zM6 9h6M6 12.300h4.500"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 18 18"><path d="M3 4q0-2.500 2.500-2.500h5L15 6v8q0 2.500-2.500 2.500h-7Q3 16.500 3 14zM7 4.500h1.400M8.400 6h1.400M7 7.500h1.400M8.400 9h1.400M7 10.500h1.400M8.400 12h1.400"/></symbol>
+    <symbol id="i-carpeta" viewBox="0 0 48 40"><path d="M2 8q0-5 5-5h11l5 6h18q5 0 5 5v18q0 5-5 5H7q-5 0-5-5z" fill="#ffc91f" stroke="#c98f00"/><path d="M2 16h44" stroke="#c98f00"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 18 18"><path d="m7 5 4 4-4 4"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 18 18"><path d="m4.500 4.500 9 9m0-9-9 9"/></symbol>
+    <symbol id="i-listo" viewBox="0 0 18 18"><path d="m3.500 9.500 3.500 3.500 7.500-8"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 18 18"><rect x="3" y="8" width="12" height="8.500" rx="2.500"/><path d="M5.500 8V5.500a3.500 3.500 0 0 1 7 0V8"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.500a13 13 0 0 1 18 0M6.200 13a8.500 8.500 0 0 1 11.600 0M9.300 16.300a4 4 0 0 1 5.400 0"/><circle cx="12" cy="19.300" r=".6"/></symbol></g>
+</svg>
+<header class="barra"><div>
+  <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#flechas"/></svg>Trueque</a>
+  <nav aria-label="Secciones"><a href="#probar">Cómo funciona</a><a href="#privacidad">Privacidad</a><a href="#formatos">Formatos</a><a href="#preguntas">Preguntas</a></nav>
+  <button id="mover" class="pildora suave" hidden>Activar animaciones</button>
+  <a class="pildora" id="cta" href="#probar">Probar</a>
+</div></header>
+
+<main>
+<section id="inicio" class="portada">
+  <div class="fija">
+    <div class="lema">
+      <h1>Cambia de formato.<br>No de sitio.</h1>
+      <p class="entrada">Trueque convierte fotos, documentos, tablas, modelos 3D, audio y video desde el Explorador de Windows. Sin subir nada a internet.</p>
+      <p class="acciones"><a class="pildora grande" data-descarga hidden>Descargar</a><a class="pildora grande" href="#probar">Probar ahora</a><a class="enlace-g" href="#formatos">Ver los formatos<svg aria-hidden="true"><use href="#i-flecha"/></svg></a></p>
+    </div>
+    <canvas id="cristal" width="1200" height="750" role="img" aria-label="El icono de Trueque en cristal: una flecha azul y otra transparente que se cruzan"></canvas>
+  </div>
+</section>
+
+<section id="probar" class="gris">
+  <div class="centro">
+    <h2>Selecciona. Ctrl + N. Listo.</h2>
+    <p class="entrada">No hay que abrir ningún programa ni buscar carpetas. El panel aparece donde estás y la copia queda junto al original.</p>
+  </div>
+  <div class="tareas" id="tareas" role="group" aria-label="Ejemplos"></div>
+  <div class="pantalla" id="pantalla">
+    <div class="ventana" role="group" aria-label="Explorador de archivos de ejemplo">
+      <div class="titulo"><svg aria-hidden="true"><use href="#i-carpeta"/></svg><span>Proyecto</span><button id="reiniciar">Empezar de nuevo</button></div>
+      <div class="archivos" id="archivos"></div>
+      <div class="pie-v"><span id="cuenta" aria-live="polite"></span><button id="abrir" disabled><kbd>Ctrl</kbd> + <kbd>N</kbd></button></div>
+    </div>
+    <div id="lado"></div>
+    <div class="teclas" id="teclas" aria-hidden="true"><kbd>Ctrl</kbd><kbd>N</kbd></div>
+    <div class="aviso" id="aviso" role="status" hidden></div>
+    <div class="tareas-win" aria-hidden="true"><i><svg><use href="#flechas"/></svg></i><span>18:42</span></div>
+  </div>
+  <p class="pie" id="explica" aria-live="polite">Demostración con archivos de ejemplo. Elige una tarea, o selecciona tú los archivos y pulsa N.</p>
+</section>
+
+<section id="privacidad" class="paisaje">
+  <div class="centro">
+    <h2>Tus archivos no van a ninguna parte.</h2>
+    <p class="entrada">La conversión ocurre entera en tu equipo. Ni cuentas, ni servidores, ni esperas de subida.</p>
+  </div>
+  <div class="vidrio">
+    <button id="wifi" role="switch" aria-checked="true"><i><svg aria-hidden="true"><use href="#i-wifi"/></svg></i><span><b>Wi-Fi</b><small>Conectado</small></span></button>
+    <div><p><span id="hecho">contrato.pdf</span><b id="pct"></b></p><progress id="avance" max="1" value="1"></progress><small id="frase">Convertido a Word. Quita el Wi-Fi y prueba otra vez.</small></div>
+  </div>
+</section>
+
+<section id="detalle" class="rasgos">
+  <div class="centro"><h2>Llega lo que importa.</h2><p class="entrada">Cada formato guarda las cosas a su manera. Trueque cuida lo que cabe en el nuevo y te dice lo que no.</p></div>
+  <div class="rejilla">
+    <article class="r7 vector">
+      <div class="txt"><h3>De píxeles a trazos.</h3><p>Sigue los bordes de un logo y lo vuelve a dibujar en SVG o EPS. Amplíalo cuanto quieras.</p></div>
+      <div class="compara" id="compara"><canvas id="pixeles" width="1120" height="560" aria-hidden="true"></canvas><div class="nitido" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M14 6h12V1.500L34.500 8.500 26 11H14zM34 18H22v4.500L13.500 15.500 22 13h12z"/></svg></div><b class="et i">PNG</b><b class="et d">SVG</b><span class="linea" aria-hidden="true"><i></i></span><input type="range" min="0" max="100" value="50" step=".1" aria-label="Comparar PNG y SVG"></div>
+    </article>
+    <article class="r5 solido">
+      <div class="txt"><h3>Del diseño a la impresora.</h3><p>STL, OBJ, FBX, GLB y más, sin programa de modelado. Pasan la forma y los colores si el formato los admite; las texturas y animaciones, no.</p></div>
+      <canvas id="giro" width="640" height="640" tabindex="0" role="slider" aria-label="Pieza 3D: arrastra o usa las flechas para girarla" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+    </article>
+    <article class="r5 codigo">
+      <div class="txt"><h3>Un código es un código.</h3><p>De CSV a Excel, los ceros de delante siguen en su sitio.</p></div>
+      <div class="celda" aria-hidden="true"><span>A</span><b>007</b></div>
+    </article>
+    <article class="r7 corrige">
+      <div class="txt"><h3>Un PDF que se puede corregir.</h3><p>Pásalo a Word con sus títulos, negritas, listas y tablas. El diseño de página y las imágenes se quedan en el original.</p></div>
+      <div class="hojas" aria-hidden="true"><div class="hoja pdf"><em>PDF</em><h4>Contrato de alquiler</h4><i></i><i></i><i class="c"></i><h5>Condiciones</h5><i></i><i class="c"></i><i></i></div><div class="hoja doc"><em>DOCX</em><h4>Contrato de alquiler</h4><i></i><i></i><i class="c"></i><h5>Condiciones</h5><p>El pago se hará el día <mark>5</mark><span class="cursor"></span></p><i class="c"></i></div></div>
+    </article>
+    <article class="r7 sonido">
+      <div class="txt"><h3>Quédate solo con el sonido.</h3><p>Saca el MP3, WAV o M4A de una clase grabada, una entrevista o un concierto.</p></div>
+      <div class="fotograma" aria-hidden="true"></div><svg class="onda" id="onda" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </article>
+    <article class="r5 junta">
+      <div class="txt"><h3>Dos fotos y una factura. Un solo PDF.</h3><p>Selecciona varios archivos y únelos en el orden en que están.</p></div>
+      <div class="monton" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"><em>Factura</em><i></i><i></i><i class="c"></i><b></b></span></div>
+    </article>
+  </div>
+</section>
+
+<section id="formatos" class="gris">
+  <div class="centro"><h2><span id="n-formatos">64</span> formatos.<br><span id="n-cambios">531</span> cambios posibles.</h2><p class="entrada">Di qué tienes y mira en qué se puede convertir.</p></div>
+  <div class="buscador">
+    <div class="tengo"><h3>Tengo</h3><div class="segmentos" id="familias" role="group" aria-label="Tipo de archivo"></div><div class="fichas" id="tengo"></div></div>
+    <div class="quiero"><h3>Quiero</h3><div class="fichas" id="quiero"></div><p id="nota" aria-live="polite"></p></div>
+  </div>
+  <div class="extras"><div><h3>Casi todo viene incluido.</h3><p>Algunos formatos usan un programa que quizá ya tienes. Quita los que no, y los números de arriba se ajustan.</p></div><div id="programas"></div></div>
+</section>
+
+<section class="detalles">
+  <div class="centro"><h2>Está cuando lo llamas.</h2><p class="entrada">Trueque espera en la bandeja, junto al reloj, sin abrir ventanas.</p></div>
+  <dl>
+    <div><dt>Varios a la vez</dt><dd>Selecciona archivos de tipos distintos: el panel solo ofrece los formatos que valen para todos.</dd></div>
+    <div><dt>Nunca pisa nada</dt><dd>Si foto.jpg ya existe, la copia se llama foto (2).jpg. Si algo falla, no quedan archivos a medias.</dd></div>
+    <div><dt>Una cola con salida</dt><dd>Los encargos van uno detrás de otro y puedes cancelar cualquiera. Al terminar, un clic te lleva al archivo.</dd></div>
+    <div><dt>ZIP, TAR y TAR.GZ</dt><dd>Comprime lo que selecciones, extráelo ahí mismo o saca una lista de lo que hay dentro.</dd></div>
+    <div><dt>El atajo se cambia</dt><dd>Ctrl + N solo actúa con el Explorador o el escritorio delante. Si lo prefieres, usa Ctrl + Alt + N.</dd></div>
+    <div><dt>También para scripts</dt><dd><code>Trueque.exe --convertir pdf foto.png</code></dd></div>
+  </dl>
+</section>
+
+<section id="preguntas" class="preguntas gris">
+  <h2>Preguntas</h2>
+  <div><details open><summary>¿Se sube algo a internet?</summary><p>No. La conversión ocurre entera en tu equipo, así que también funciona sin conexión.</p></details>
+<details><summary>¿Qué pasa con el archivo original?</summary><p>Nada. Trueque escribe una copia en la misma carpeta y no modifica ni borra el original.</p></details>
+<details><summary>¿Por qué no me sale un formato en el panel?</summary><p>El panel solo muestra lo que tu equipo puede hacer. Casi todo viene incluido, también audio y video. Solo piden otro programa BLEND (Blender), abrir EPS (Ghostscript) y DOC, RTF, ODT, XLS, ODS, PPT y ODP (Microsoft Office). Si falta alguno, el propio panel te dice cuál.</p></details>
+<details><summary>¿Un PDF pasado a Word queda idéntico?</summary><p>No. Llega lo escrito, con sus títulos, negritas, listas y tablas, pero no el diseño de página ni las imágenes. Con Microsoft Office instalado el resultado es más fiel. Un PDF escaneado es una imagen, y su texto no se reconoce.</p></details>
+<details><summary>¿Qué recibo al convertir un PDF en imágenes?</summary><p>Una carpeta con una imagen por página, a 200 puntos por pulgada. Si el PDF tiene una sola página, recibes la imagen suelta.</p></details>
+<details><summary>¿Puedo convertir una carpeta?</summary><p>Puedes meterla en un ZIP. Para convertir lo que hay dentro, abre la carpeta y selecciona los archivos.</p></details>
+<details><summary>¿Por qué Windows me avisa al abrirlo?</summary><p>Trueque es nuevo y todavía no tiene firma digital, así que Windows no lo conoce. Si lo descargaste desde aquí, pulsa «Más información» y luego «Ejecutar de todas formas». Si tu antivirus nombra una amenaza concreta, no lo abras y avísanos.</p></details>
+<details><summary>¿Y si una conversión falla?</summary><p>El aviso te dice por qué: que el archivo está dañado, que está abierto en otro programa, que no queda espacio. Los demás archivos de la selección siguen adelante.</p></details></div>
+</section>
+
+<section class="final">
+  <span class="icono"><svg aria-hidden="true"><use href="#flechas"/></svg></span>
+  <h2>Haz el cambio.</h2>
+  <p class="entrada">Abre Trueque, selecciona un archivo y pulsa Ctrl + N.</p>
+  <p class="acciones"><a class="pildora grande" data-descarga hidden>Descargar</a><a class="pildora grande" href="#probar">Probar la demostración</a></p>
+</section>
+</main>
+<footer><div>
+  <p>Fotos, audio, video, PDF y modelos 3D funcionan sin instalar nada más. Solo necesitan otro programa: leer o crear BLEND (Blender), abrir EPS (Ghostscript) y usar DOC, RTF, ODT, XLS, ODS, PPT y ODP (Microsoft Office).</p>
+  <p>Un PDF escaneado es una imagen: Trueque no reconoce su texto, así que no podrás editarlo en Word.</p>
+</div></footer>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
