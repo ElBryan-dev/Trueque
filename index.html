@@ -40,6 +40,8 @@
     <symbol id="i-carpeta" viewBox="0 0 48 40"><path d="M2 8q0-5 5-5h11l5 6h18q5 0 5 5v18q0 5-5 5H7q-5 0-5-5z" fill="#ffc91f" stroke="#c98f00"/><path d="M2 16h44" stroke="#c98f00"/></symbol>
     <symbol id="i-flecha" viewBox="0 0 18 18"><path d="m7 5 4 4-4 4"/></symbol>
     <symbol id="i-cerrar" viewBox="0 0 18 18"><path d="m4.500 4.500 9 9m0-9-9 9"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 18 18"><path d="M6.500 4.500v9M11.500 4.500v9"/></symbol>
+    <symbol id="i-seguir" viewBox="0 0 18 18"><path d="m6 4 8 5-8 5z" fill="currentColor"/></symbol>
     <symbol id="i-listo" viewBox="0 0 18 18"><path d="m3.500 9.500 3.500 3.500 7.500-8"/></symbol>
   <symbol id="i-candado" viewBox="0 0 18 18"><rect x="3" y="8" width="12" height="8.500" rx="2.500"/><path d="M5.500 8V5.500a3.500 3.500 0 0 1 7 0V8"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.500a13 13 0 0 1 18 0M6.200 13a8.500 8.500 0 0 1 11.600 0M9.300 16.300a4 4 0 0 1 5.400 0"/><circle cx="12" cy="19.300" r=".6"/></symbol></g>
 </svg>
@@ -79,6 +81,7 @@
     <div class="aviso" id="aviso" role="status" hidden></div>
     <div class="tareas-win" aria-hidden="true"><i><svg><use href="#flechas"/></svg></i><span>18:42</span></div>
   </div>
+  <button class="pausa" hidden></button>
   <p class="pie" id="explica" aria-live="polite">Demostración con archivos de ejemplo. Elige una tarea, o selecciona tú los archivos y pulsa N.</p>
 </section>
 
@@ -88,8 +91,8 @@
     <p class="entrada">La conversión ocurre entera en tu equipo. Ni cuentas, ni servidores, ni esperas de subida.</p>
   </div>
   <div class="vidrio">
-    <button id="wifi" role="switch" aria-checked="true"><i><svg aria-hidden="true"><use href="#i-wifi"/></svg></i><span><b>Wi-Fi</b><small>Conectado</small></span></button>
-    <div><p><span id="hecho">contrato.pdf</span><b id="pct"></b></p><progress id="avance" max="1" value="1"></progress><small id="frase">Convertido a Word. Quita el Wi-Fi y prueba otra vez.</small></div>
+    <button id="wifi" role="switch" aria-checked="false"><i><svg aria-hidden="true"><use href="#i-wifi"/></svg></i><span><b>Wi-Fi</b><small>Desconectado</small></span></button>
+    <div class="lote"><ul id="lote"></ul><p><span id="frase"></span><button class="pausa" hidden></button></p></div>
   </div>
 </section>
 
@@ -164,8 +167,6 @@
 </section>
 </main>
 <footer><div>
-  <p>Fotos, audio, video, PDF y modelos 3D funcionan sin instalar nada más. Solo necesitan otro programa: leer o crear BLEND (Blender), abrir EPS (Ghostscript) y usar DOC, RTF, ODT, XLS, ODS, PPT y ODP (Microsoft Office).</p>
-  <p>Un PDF escaneado es una imagen: Trueque no reconoce su texto, así que no podrás editarlo en Word.</p>
   <div class="autor"><span>Hecho por Bryan Acosta</span><nav aria-label="Redes de Bryan Acosta">
     <a href="https://www.instagram.com/bryan_acosta_ysidro/" target="_blank" rel="me noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.500" y="2.500" width="15" height="15" rx="4.500"/><circle cx="10" cy="10" r="3.500"/><path d="M14.200 5.800h.01"/></svg>Instagram</a>
     <a href="https://www.linkedin.com/in/bryan-antonio-acosta-ysidro-27901a2b7/" target="_blank" rel="me noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.500" y="2.500" width="15" height="15" rx="3"/><path d="M6.300 9v5M6.300 6.200h.01M9.500 14V9M9.500 11.300c0-3 4.300-3 4.300 0V14"/></svg>LinkedIn</a>

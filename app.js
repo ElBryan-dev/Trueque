@@ -9,7 +9,7 @@ if (DESCARGA) { $$('[data-descarga]').forEach(a => { a.href = DESCARGA; a.hidden
 /* ---------- Movimiento: se respeta el ajuste del sistema, y se puede pedir ---------- */
 const sistema = matchMedia('(prefers-reduced-motion: reduce)'); let quiere = false; try { quiere = localStorage.getItem('trueque-movimiento') === 'si' } catch {}
 const quieto = () => sistema.matches && !quiere;
-function verMover() { $('#mover').hidden = !quieto(); raiz.classList.toggle('quieto', quieto()); alDesplazar() }
+function verMover() { $('#mover').hidden = !quieto(); raiz.classList.toggle('quieto', quieto()); alDesplazar(); verPausa(); arrancar(1200) }
 $('#mover').onclick = () => { quiere = true; try { localStorage.setItem('trueque-movimiento', 'si') } catch {} verMover() };
 sistema.addEventListener('change', verMover);
 
@@ -128,30 +128,56 @@ const TAREAS = [
   ['Logo a SVG', ['logo.png'], 'convertirsvg', 'Trueque sigue los bordes del logo y lo vuelve a dibujar con curvas.'],
   ['Video a MP3', ['clase.mp4'], 'convertirmp3', 'Se queda solo el sonido de la clase.'],
   ['Todo en un ZIP', PRINCIPIO, 'zipzip', 'Con todo seleccionado, el panel ofrece empaquetarlo en un ZIP.']];
-const marcarTarea = i => $$('#tareas button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+const marcarTarea = i => $$('#tareas button').forEach((b, j) => { b.setAttribute('aria-pressed', i === j); if (i === j) { const t = $('#tareas'); t.scrollTo({ left: b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2, behavior: quieto() ? 'auto' : 'smooth' }) } });
+// Los ejemplos se encadenan solos. Si alguien toca la demostración, esperan 20 s antes de seguir.
+let auto = true, enDemo = false, siguiente = 0, corre = -1, tocado = -1e6, relojDemo;
+function programar(ms) { clearTimeout(relojDemo); relojDemo = setTimeout(() => { if (auto && enDemo && !ocupado && corre !== guion && !quieto() && !document.hidden) representar(siguiente) }, Math.max(ms, tocado + 20000 - performance.now())) }
+const tocar = () => { tocado = performance.now(); programar(0) };
 async function representar(i) {
-  if (ocupado) return; reiniciar(); const yo = guion, [, ns, k, texto] = TAREAS[i], sigue = () => yo === guion; marcarTarea(i); $('#explica').textContent = texto;
+  reiniciar(); const yo = corre = guion; siguiente = (i + 1) % TAREAS.length; const [, ns, k, texto] = TAREAS[i], sigue = () => yo === guion; marcarTarea(i); $('#explica').textContent = texto;
   await espera(250); for (const n of ns) { if (!sigue()) return; sel.add(archivos.find(a => a.n === n)); $$('#archivos .archivo')[PRINCIPIO.indexOf(n)].setAttribute('aria-pressed', true); pintarLado(); await espera(ns.length > 4 ? 60 : 230) }
   await espera(350); if (!sigue()) return; $('#teclas').classList.add('ver'); await espera(800); if (!sigue()) return; $('#teclas').classList.remove('ver'); abierto = true; pintarLado();
-  await espera(750); if (!sigue()) return; const b = $(`#lado [data-k="${k}"]`); b.classList.add('foco'); b.parentElement.scrollTop = b.offsetTop - 200; await espera(850); if (sigue()) hacer(archivos.filter(a => sel.has(a)), b.op);
+  await espera(1400); if (!sigue()) return; const b = $(`#lado [data-k="${k}"]`); b.classList.add('foco'); b.parentElement.scrollTop = b.offsetTop - 200; await espera(1100); if (!sigue()) return; hacer(archivos.filter(a => sel.has(a)), b.op); while (ocupado && sigue()) await espera(100); if (sigue()) { corre = -1; programar(5000) }
 }
-TAREAS.forEach(([t], i) => { const b = el(`<button aria-pressed="false">${t}</button>`); b.onclick = () => representar(i); $('#tareas').append(b) });
+TAREAS.forEach(([t], i) => { const b = el(`<button aria-pressed="false">${t}</button>`); b.onclick = () => { tocado = -1e6; representar(i) }; $('#tareas').append(b) });
 $('#reiniciar').onclick = reiniciar; $('#abrir').onclick = () => { guion++; abrir() };
-let enDemo = false; new IntersectionObserver(e => enDemo = e[0].isIntersecting, { threshold: .3 }).observe($('#pantalla'));
+new IntersectionObserver(e => { enDemo = e[0].isIntersecting; if (enDemo) programar(1500) }, { threshold: .3 }).observe($('#pantalla'));
+['pointerdown', 'keydown'].forEach(t => $('#pantalla').addEventListener(t, tocar));
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (enDemo && /^n$/i.test(e.key)) { e.preventDefault(); guion += ocupado ? 0 : 1; return abierto ? cerrar() : abrir() }
+  if (enDemo && /^n$/i.test(e.key)) { e.preventDefault(); tocar(); guion += ocupado ? 0 : 1; return abierto ? cerrar() : abrir() }
   if (e.key === 'Escape' && abierto && enDemo) return cerrar();
   const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], ops = $$('#lado .op'), i = ops.indexOf(document.activeElement); if (d && i >= 0) { e.preventDefault(); ops[(i + d + ops.length) % ops.length].focus() }
 });
 
-/* ---------- Wi-Fi ---------- */
-let vez = 0;
-$('#wifi').onclick = () => {
-  const b = $('#wifi'), con = b.getAttribute('aria-checked') !== 'true', yo = ++vez, t0 = performance.now(), dura = quieto() ? 500 : 1500; b.setAttribute('aria-checked', con); b.querySelector('small').textContent = con ? 'Conectado' : 'Desconectado'; $('#hecho').textContent = 'contrato.pdf';
-  $('#frase').textContent = con ? 'Convirtiendo a Word…' : 'Convirtiendo a Word, sin conexión…';
-  const paso = () => { if (yo !== vez) return; const k = Math.min(1, (performance.now() - t0) / dura); $('#avance').value = k; $('#pct').textContent = k < 1 ? Math.round(k * 100) + ' %' : ''; if (k < 1) return setTimeout(paso, 40); $('#hecho').textContent = 'contrato.docx'; $('#frase').textContent = con ? 'Convertido a Word. Con Wi-Fi tarda lo mismo.' : 'Convertido a Word. No ha hecho falta el Wi-Fi.' }; paso();
-};
+/* ---------- Wi-Fi: se desconecta solo, convierte tres archivos y vuelve a empezar ---------- */
+const LOTE = [['contrato.pdf', 'contrato.docx'], ['duna.heic', 'duna.jpg', 'duna'], ['clase.mp4', 'clase.mp3']], WIFI = '<span class="junto">Wi-Fi</span>';
+let vez = 0, enWifi = false, relojWifi;
+const conexion = con => { const b = $('#wifi'); b.setAttribute('aria-checked', con); b.querySelector('small').textContent = con ? 'Conectado' : 'Desconectado' };
+function ponerFila(i, k) {
+  const [de, a, v] = LOTE[i], fin = k >= 1, n = fin ? a : de, l = $('#lote').children[i];
+  if (l.dataset.n !== n) { l.dataset.n = n; l.innerHTML = `${mini({ n, f: formatoDe(n), v })}<div><b>${n}</b><progress max="1" value="0" aria-label="${de}"></progress></div><span></span>` }
+  l.classList.toggle('hecho', fin); l.querySelector('progress').value = lim(k); l.lastChild.innerHTML = fin ? ico('i-listo') : k > 0 ? Math.round(k * 100) + ' %' : '';
+}
+LOTE.forEach(() => $('#lote').append(el('<li></li>')));
+const ponerLote = k => LOTE.forEach((_, i) => ponerFila(i, k)), frase = t => $('#frase').innerHTML = t;
+async function convertirLote(con) {
+  const yo = ++vez, dura = quieto() ? 250 : 1700; clearTimeout(relojWifi); ponerLote(0); conexion(con); frase(con ? 'Convirtiendo…' : 'Convirtiendo sin conexión…'); await espera(900);
+  for (let i = 0; i < LOTE.length; i++) { const t0 = performance.now(); for (let k = 0; k < 1;) { if (yo !== vez) return; k = Math.min(1, (performance.now() - t0) / dura); ponerFila(i, k); await new Promise(r => setTimeout(r, 40)) } await espera(350) }
+  if (yo !== vez) return; frase(con ? `Listo. Con ${WIFI} tarda lo mismo.` : `Listo. No ha hecho falta el ${WIFI}.`); vez++; relojWifi = setTimeout(cicloWifi, 5500);
+}
+// Un ciclo: conectado un momento, se va la conexión y los archivos se convierten igual
+async function cicloWifi() {
+  if (!auto || !enWifi || quieto() || document.hidden) return; const yo = ++vez; clearTimeout(relojWifi); ponerLote(0); conexion(true); frase('Tres archivos por convertir.'); await espera(2200); if (yo === vez) convertirLote(false);
+}
+$('#wifi').onclick = () => convertirLote($('#wifi').getAttribute('aria-checked') !== 'true');
+new IntersectionObserver(e => { enWifi = e[0].isIntersecting; clearTimeout(relojWifi); if (enWifi) relojWifi = setTimeout(cicloWifi, 700); else vez++ }, { threshold: .4 }).observe($('.vidrio'));
+
+/* ---------- Pausa: los ejemplos avanzan solos y se pueden detener ---------- */
+function verPausa() { $$('.pausa').forEach(b => { b.hidden = quieto(); b.innerHTML = ico(auto ? 'i-pausa' : 'i-seguir'); b.setAttribute('aria-label', auto ? 'Pausar las demostraciones' : 'Reanudar las demostraciones'); b.title = auto ? 'Pausar' : 'Reanudar' }); ['#explica', '#cuenta', '#aviso'].forEach(s => $(s).setAttribute('aria-live', auto && !quieto() ? 'off' : 'polite')) }
+function arrancar(ms) { programar(ms); clearTimeout(relojWifi); relojWifi = setTimeout(cicloWifi, ms) }
+$$('.pausa').forEach(b => b.onclick = () => { auto = !auto; verPausa(); if (auto) { tocado = -1e6; arrancar(400) } else { clearTimeout(relojDemo); clearTimeout(relojWifi) } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) arrancar(1200) });
 
 /* ---------- Comparador, onda ---------- */
 function pixelar() {
@@ -184,4 +210,4 @@ const PARA = { blender: 'Archivos BLEND', ghostscript: 'Abrir EPS', office: 'DOC
 for (const p of TODOS) { const x = el(`<label><span>${PROGRAMAS[p]}<small>${PARA[p]}</small></span><input type="checkbox" role="switch" checked></label>`); x.lastChild.onchange = e => { programas = e.target.checked ? [...programas, p] : programas.filter(q => q !== p); formatos() }; $('#programas').append(x) }
 
 /* ---------- Arranque: la demostración empieza con el panel abierto ---------- */
-verMover(); reiniciar(); PRINCIPIO.slice(0, 3).forEach((n, i) => sel.add(archivos[i])); abierto = true; pintarArchivos(); pintarLado(); formatos();
+verMover(); reiniciar(); PRINCIPIO.slice(0, 3).forEach((n, i) => sel.add(archivos[i])); abierto = true; pintarArchivos(); pintarLado(); formatos(); ponerLote(1); frase(`Listo. No ha hecho falta el ${WIFI}.`);
